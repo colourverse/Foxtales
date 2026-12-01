@@ -75,6 +75,10 @@ r = await call({ action: "post", room: "made-up-room", path: "made-up-room/x.pdf
 check("post into room that doesn't exist refused", r.status === 404, r);
 r = await call({ action: "sign", room: "tuesday-writers", name: "virus.exe", size: 10 });
 check("student .exe refused", r.status === 400, r);
+for (const n of ["poster.af", "Logo v2.afdesign", "photo.AFPHOTO", "zine.afpub"]) {
+  r = await call({ action: "sign", room: "tuesday-writers", name: n, size: 1000 });
+  check("Affinity file allowed: " + n, r.status === 200, r);
+}
 r = await call({ action: "sign", passcode: "right", room: "../etc", name: "a.pdf", size: 10 });
 check("bad room name refused (400)", r.status === 400, r);
 r = await call({ action: "sign", passcode: "right", room: "tuesday-writers", name: "virus.exe", size: 10 });

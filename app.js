@@ -15,7 +15,7 @@
     doc: ["doc", "docx", "odt", "txt", "rtf", "md"],
     sheet: ["xls", "xlsx", "ods", "csv"],
     slides: ["ppt", "pptx", "odp"],
-    design: ["psd", "ai", "indd", "idml", "fig", "eps"],
+    design: ["psd", "ai", "indd", "idml", "fig", "eps", "af", "afdesign", "afphoto", "afpub"],
     font: ["otf", "ttf", "woff", "woff2"],
     code: ["html", "htm", "css", "js", "json"],
     archive: ["zip"],
