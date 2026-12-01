@@ -86,7 +86,7 @@ Each deploy also stamps `index.html`'s links to `style.css`, `config.js` and `ap
   Files that are too big or not allowed are skipped, and you're told which. Images show a preview in the chat. Clicking any file downloads it
   under its original name. Allowed: images (PNG, JPG, GIF, WebP, AVIF, SVG), video (MP4, MOV, MPG, AVI, WebM),
   audio (MP3, WAV, M4A), documents (PDF, Word, Excel, PowerPoint, OpenDocument, TXT, RTF, CSV, Markdown),
-  design (PSD, AI, INDD, IDML, FIG, EPS), fonts (OTF, TTF, WOFF), web (HTML, CSS, JS, JSON) and ZIP.
+  design (PSD, AI, INDD, IDML, FIG, EPS, Affinity AF, AFDESIGN, AFPHOTO, AFPUB), fonts (OTF, TTF, WOFF), web (HTML, CSS, JS, JSON) and ZIP.
   Programs and installers can't be shared. Files can only be shared in rooms that exist.
   *Clear room* and deleting a room (teacher only) also delete its files.
 - **Teacher's messages stand out:** with teacher tools unlocked, your messages (and files) get a **Teacher**

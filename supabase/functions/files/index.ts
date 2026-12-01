@@ -23,7 +23,7 @@ const ALLOWED = new Set([
   "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp",
   "txt", "rtf", "csv", "md",
   // design
-  "psd", "ai", "indd", "idml", "fig", "eps",
+  "psd", "ai", "indd", "idml", "fig", "eps", "af", "afdesign", "afphoto", "afpub",
   // fonts
   "otf", "ttf", "woff", "woff2",
   // web and code
