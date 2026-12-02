@@ -6,9 +6,11 @@
 
   // ---------- file sharing (teacher only) ----------
   // Keep in step with ALLOWED in supabase/functions/files/index.ts.
-  var MAX_FILE_BYTES = 25 * 1024 * 1024;
+  var MAX_FILE_BYTES = 50 * 1024 * 1024; // the most Supabase's free plan allows per file
   var FILE_KINDS = {
     image: ["png", "jpg", "jpeg", "gif", "webp", "avif", "svg"],
+    // Camera raw formats (and iPhone HEIC): browsers can't preview these, so they download.
+    raw: ["dng", "nef", "nrw", "cr2", "cr3", "crw", "arw", "srf", "sr2", "raf", "orf", "rw2", "pef", "rwl", "3fr", "iiq", "x3f", "srw", "raw", "heic", "heif"],
     video: ["mp4", "mov", "mpg", "mpeg", "avi", "webm"],
     audio: ["mp3", "wav", "m4a"],
     pdf: ["pdf"],
@@ -20,7 +22,7 @@
     code: ["html", "htm", "css", "js", "json"],
     archive: ["zip"],
   };
-  var FILE_ICONS = { image: "🖼️", video: "🎬", audio: "🎵", pdf: "📕", doc: "📝", sheet: "📊", slides: "📽️",
+  var FILE_ICONS = { image: "🖼️", raw: "📷", video: "🎬", audio: "🎵", pdf: "📕", doc: "📝", sheet: "📊", slides: "📽️",
     design: "🎨", font: "🔤", code: "💻", archive: "📦" };
   var ALLOWED_EXTENSIONS = [];
   Object.keys(FILE_KINDS).forEach(function (k) { ALLOWED_EXTENSIONS = ALLOWED_EXTENSIONS.concat(FILE_KINDS[k]); });
@@ -921,7 +923,7 @@
     if (ALLOWED_EXTENSIONS.indexOf(ext) === -1) {
       return ext ? "." + ext + " files can't be shared" : "files without an extension can't be shared";
     }
-    if (file.size > MAX_FILE_BYTES) return "it's " + formatBytes(file.size) + " and the limit is 25 MB";
+    if (file.size > MAX_FILE_BYTES) return "it's " + formatBytes(file.size) + " and the limit is 50 MB";
     if (file.size === 0) return "it's empty";
     return "";
   }

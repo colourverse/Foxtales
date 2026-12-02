@@ -188,10 +188,10 @@ grant execute on function public.delete_room(text, text) to anon, authenticated;
 -- ---------------------------------------------------------------
 
 -- Storage bucket. Public, so files can be opened by link; nobody can list
--- or upload except through the Edge Function. 25 MB per file.
+-- or upload except through the Edge Function. 50 MB per file (the most the free plan allows).
 insert into storage.buckets (id, name, public, file_size_limit)
-values ('files', 'files', true, 26214400)
-on conflict (id) do update set public = true, file_size_limit = 26214400;
+values ('files', 'files', true, 52428800)
+on conflict (id) do update set public = true, file_size_limit = 52428800;
 
 -- Messages can carry one file.
 alter table public.messages add column if not exists file_path text;
