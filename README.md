@@ -81,7 +81,7 @@ Each deploy also stamps `index.html`'s links to `style.css`, `config.js` and `ap
   Every message in that room is deleted for everyone, and students' screens empty straight away.
   Your browser remembers the passcode until you click *Lock teacher tools*, so don't unlock on a shared computer.
 - **Sharing files:** everyone in a room (teacher and students) has a 📎 button next to the message box.
-  Click it (or drag files onto the chat) to share up to 10 files at a time, each up to 25 MB. Each file
+  Click it (or drag files onto the chat) to share up to 10 files at a time, each up to 50 MB. Each file
   becomes its own message; anything typed in the message box is sent as a caption with the first one.
   Files that are too big or not allowed are skipped, and you're told which. Images show a preview in the chat. Clicking any file downloads it
   under its original name. Allowed: images (PNG, JPG, GIF, WebP, AVIF, SVG), video (MP4, MOV, MPG, AVI, WebM),

@@ -83,8 +83,10 @@ r = await call({ action: "sign", passcode: "right", room: "../etc", name: "a.pdf
 check("bad room name refused (400)", r.status === 400, r);
 r = await call({ action: "sign", passcode: "right", room: "tuesday-writers", name: "virus.exe", size: 10 });
 check(".exe refused", r.status === 400 && /isn't allowed/.test(r.data.error), r);
-r = await call({ action: "sign", passcode: "right", room: "tuesday-writers", name: "big.mp4", size: 25 * 1024 * 1024 + 1 });
-check("over 25 MB refused", r.status === 400 && /25 MB/.test(r.data.error), r);
+r = await call({ action: "sign", passcode: "right", room: "tuesday-writers", name: "big.mp4", size: 50 * 1024 * 1024 + 1 });
+check("over 50 MB refused", r.status === 400 && /50 MB/.test(r.data.error), r);
+r = await call({ action: "sign", passcode: "right", room: "tuesday-writers", name: "lecture.mp4", size: 40 * 1024 * 1024 });
+check("40 MB allowed", r.status === 200, r);
 r = await call({ action: "sign", passcode: "right", room: "tuesday-writers", name: "Week 3 – Notes (final).PDF", size: 1234 });
 check("sign ok", r.status === 200, r);
 const path = r.data.path as string;

@@ -11,7 +11,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 
 const BUCKET = "files";
-const MAX_BYTES = 25 * 1024 * 1024;
+const MAX_BYTES = 50 * 1024 * 1024; // the most Supabase's free plan allows per file
 
 // Keep in step with ALLOWED_EXTENSIONS in app.js.
 const ALLOWED = new Set([
@@ -135,7 +135,7 @@ export async function handle(req: Request): Promise<Response> {
     if (!isText(name, 1, 200)) return json({ error: "Missing file name" }, 400);
     if (!ALLOWED.has(extensionOf(name))) return json({ error: "That type of file isn't allowed" }, 400);
     if (typeof size !== "number" || size <= 0 || size > MAX_BYTES) {
-      return json({ error: "Files must be 25 MB or smaller" }, 400);
+      return json({ error: "Files must be 50 MB or smaller" }, 400);
     }
     const path = `${room}/${crypto.randomUUID()}-${safeFileName(name)}`;
     const { data, error } = await storage.createSignedUploadUrl(path);

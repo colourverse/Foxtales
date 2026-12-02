@@ -6,7 +6,7 @@
 
   // ---------- file sharing (teacher only) ----------
   // Keep in step with ALLOWED in supabase/functions/files/index.ts.
-  var MAX_FILE_BYTES = 25 * 1024 * 1024;
+  var MAX_FILE_BYTES = 50 * 1024 * 1024; // the most Supabase's free plan allows per file
   var FILE_KINDS = {
     image: ["png", "jpg", "jpeg", "gif", "webp", "avif", "svg"],
     video: ["mp4", "mov", "mpg", "mpeg", "avi", "webm"],
@@ -921,7 +921,7 @@
     if (ALLOWED_EXTENSIONS.indexOf(ext) === -1) {
       return ext ? "." + ext + " files can't be shared" : "files without an extension can't be shared";
     }
-    if (file.size > MAX_FILE_BYTES) return "it's " + formatBytes(file.size) + " and the limit is 25 MB";
+    if (file.size > MAX_FILE_BYTES) return "it's " + formatBytes(file.size) + " and the limit is 50 MB";
     if (file.size === 0) return "it's empty";
     return "";
   }
