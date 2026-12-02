@@ -17,6 +17,9 @@ const MAX_BYTES = 50 * 1024 * 1024; // the most Supabase's free plan allows per 
 const ALLOWED = new Set([
   // images
   "png", "jpg", "jpeg", "gif", "webp", "avif", "svg",
+  // camera raw (Nikon, Canon, Sony, Fujifilm, Olympus, Panasonic, Pentax, Leica,
+  // Hasselblad, Phase One, Sigma, Samsung, Adobe DNG) and iPhone HEIC/HEIF
+  "dng", "nef", "nrw", "cr2", "cr3", "crw", "arw", "srf", "sr2", "raf", "orf", "rw2", "pef", "rwl", "3fr", "iiq", "x3f", "srw", "raw", "heic", "heif",
   // video and audio
   "mp4", "mov", "mpg", "mpeg", "avi", "webm", "mp3", "wav", "m4a",
   // documents

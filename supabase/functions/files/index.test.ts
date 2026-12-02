@@ -75,6 +75,10 @@ r = await call({ action: "post", room: "made-up-room", path: "made-up-room/x.pdf
 check("post into room that doesn't exist refused", r.status === 404, r);
 r = await call({ action: "sign", room: "tuesday-writers", name: "virus.exe", size: 10 });
 check("student .exe refused", r.status === 400, r);
+for (const n of ["DSC_0042.NEF", "IMG_1234.CR3", "_DSC1001.ARW", "DSCF0007.RAF", "P1000123.RW2", "shot.dng", "IMG_5678.HEIC", "frame.3fr"]) {
+  r = await call({ action: "sign", room: "tuesday-writers", name: n, size: 30 * 1024 * 1024 });
+  check("raw photo allowed: " + n, r.status === 200, r);
+}
 for (const n of ["poster.af", "Logo v2.afdesign", "photo.AFPHOTO", "zine.afpub"]) {
   r = await call({ action: "sign", room: "tuesday-writers", name: n, size: 1000 });
   check("Affinity file allowed: " + n, r.status === 200, r);
